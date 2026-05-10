@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { useState } from "react"
 
-const NavBar = () => {
+const NavBar = ({ page }) => {
     const [token, setToken] = useState(localStorage.getItem('token'));
 
     return (
@@ -28,11 +28,19 @@ const NavBar = () => {
                             </Link>
                         )}
 
-                        <Link
-                            to="/contact"
-                            className="hidden sm:block bg-orange-600 text-white px-5 py-2 rounded-lg font-['Inter'] text-sm font-medium hover:bg-orange-700 transition-all duration-200 active:scale-95 shadow-md">
-                            Contactanos
-                        </Link>
+                        {page === "contact" ? (
+                            <Link
+                                to="/"
+                                className="hidden sm:block bg-orange-600 text-white px-5 py-2 rounded-lg font-['Inter'] text-sm font-medium hover:bg-orange-700 transition-all duration-200 active:scale-95 shadow-md">
+                                Inicio
+                            </Link>
+                        ) : (
+                            <Link
+                                to="/contact"
+                                className="hidden sm:block bg-orange-600 text-white px-5 py-2 rounded-lg font-['Inter'] text-sm font-medium hover:bg-orange-700 transition-all duration-200 active:scale-95 shadow-md">
+                                Contactanos
+                            </Link>
+                        )}
                     </div>
                 </div>
             </header>
