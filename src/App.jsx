@@ -5,6 +5,7 @@ import Contact from "./pages/Contact";
 import Dashboard from "./pages/Dashboard";
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
+import Docs from "./pages/Docs";
 import ProtectedRoute from "@components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import ScrollToTop from "./components/ScrollToTop";
@@ -66,6 +67,15 @@ const router = createBrowserRouter([
             <>
                 <ScrollToTop />
                 <Privacy />
+            </>
+        ),
+    },
+    {
+        path: "/docs/:section?",
+        element: (
+            <>
+                <ScrollToTop />
+                <Docs />
             </>
         ),
     },
