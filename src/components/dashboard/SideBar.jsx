@@ -39,13 +39,13 @@ const SideBar = ({handleChange, active}) => {
         )
         setTimeout(() => {
             logout();
-            navigate("/");
+            navigate("/", { viewTransition: true });
         }, 1250);
     };
 
     return (
         <aside className="hidden md:flex h-screen w-64 border-r border-slate-200 bg-white fixed left-0 top-0 flex-col py-6 px-4 gap-2 z-50">
-            <Link to="/dashboard" className="px-2 mb-8">
+            <Link to="/dashboard" viewTransition className="px-2 mb-8">
                 <h1 className="text-2xl font-black text-slate-900 tracking-tight">
                     Stocky
                 </h1>

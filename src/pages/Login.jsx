@@ -11,7 +11,7 @@ const Login = () => {
 
     useEffect(() => {
         if (isAuthenticated) {
-            navigate('/dashboard');
+            navigate('/dashboard', { viewTransition: true });
         }
     }, [isAuthenticated, navigate])
 
@@ -38,7 +38,7 @@ const Login = () => {
             if (token) {
                 login(token);
                 setTimeout(() => {
-                    navigate('/dashboard');
+                    navigate('/dashboard', { viewTransition: true });
                 }, 1000);
             } else {
                 console.log("No se recibió un token en la respuesta", response.data);
@@ -62,7 +62,7 @@ const Login = () => {
                     </div>
                     <Form handleLogin={handleLogin} />
                     <div className="flex flex-col items-center gap-4">
-                        <Link className="mt-4" to="/">
+                        <Link className="mt-4" to="/" viewTransition>
                             <p className="font-body-md text-body-md text-on-surface-variant">
                                 Volver al
                                 <span className="text-secondary font-semibold"> Inicio</span>
