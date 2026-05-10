@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { Toaster, toast } from "react-hot-toast";
+import { useAuth } from "../../context/AuthContext";
 
 import {
     MdOutlineDashboard,
@@ -14,6 +15,7 @@ import { MdAdd, MdOutlineSettings, MdOutlineLogout } from "react-icons/md";
 
 const SideBar = ({handleChange, active}) => {
     const navigate = useNavigate();
+    const { logout } = useAuth();
     const [classes, setClasses] = useState(
         "bg-orange-50 text-orange-600 border-r-4 border-orange-600 font-medium",
     );
@@ -36,7 +38,7 @@ const SideBar = ({handleChange, active}) => {
             }
         )
         setTimeout(() => {
-            localStorage.removeItem("token");
+            logout();
             navigate("/");
         }, 1250);
     };

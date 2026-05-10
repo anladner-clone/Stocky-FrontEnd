@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom"
-import { useState } from "react"
+import { useAuth } from "../context/AuthContext"
 
 const NavBar = ({ page }) => {
-    const [token, setToken] = useState(localStorage.getItem('token'));
+    const { isAuthenticated } = useAuth();
 
     return (
         <nav>
@@ -14,7 +14,7 @@ const NavBar = ({ page }) => {
                         Stocky
                     </Link>
                     <div className="flex items-center gap-4">
-                        {token ? (
+                        {isAuthenticated ? (
                             <Link
                                 to="/dashboard"
                                 className="sm:text-slate-600 sm:hover:bg-slate-100 sm:bg-transparent px-4 py-2 rounded-lg transition-all duration-200 font-['Inter'] text-sm font-medium active:scale-95 bg-orange-600 text-white hover:bg-orange-700">
