@@ -15,12 +15,8 @@ const Login = () => {
         }
     }, [isAuthenticated, navigate])
 
-    const handleLogin = async (e) => {
-        e.preventDefault();
-
-        const formData = new FormData(e.target);
-        const username = formData.get("username");
-        const password = formData.get("password");
+    const handleLogin = async (data) => {
+        const { username, password } = data;
 
         try {
             const loginPromise = axiosInstance.post("api/login/", {
