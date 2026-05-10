@@ -1,19 +1,19 @@
 import Form from "@components/login/Form";
 import { Link, useNavigate } from "react-router-dom";
-import { URL_BASE } from "@api/utils";
-import axios from "axios";
+import axiosInstance from "../api/axios";
 import { useEffect } from "react";
 import { Toaster, toast } from "react-hot-toast";
+import { useAuth } from "../context/AuthContext";
 
 const Login = () => {
     const navigate = useNavigate();
+    const { login, isAuthenticated } = useAuth();
 
     useEffect(() => {
-        const token = localStorage.getItem('token');
-        if (token) {
+        if (isAuthenticated) {
             navigate('/dashboard');
         }
-    }, [])
+    }, [isAuthenticated, navigate])
 
     const handleLogin = async (e) => {
         e.preventDefault();
@@ -23,7 +23,7 @@ const Login = () => {
         const password = formData.get("password");
 
         try {
-            const loginPromise = axios.post(URL_BASE + "api/login/", {
+            const loginPromise = axiosInstance.post("api/login/", {
                 username: username,
                 password: password
             });
@@ -40,7 +40,7 @@ const Login = () => {
             const token = response.data.token;
 
             if (token) {
-                localStorage.setItem('token', token);
+                login(token);
                 setTimeout(() => {
                     navigate('/dashboard');
                 }, 1000);
