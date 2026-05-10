@@ -22,17 +22,17 @@ const Footer = () => {
                     <h4 className="font-['Inter'] text-xs uppercase tracking-widest font-semibold text-orange-600 mb-6">Recursos</h4>
                     <ul className="space-y-3">
                         <li>
-                            <Link to="/docs" className="text-slate-500 text-body-md hover:text-orange-600 transition-colors">
+                            <Link to="/docs" viewTransition className="text-slate-500 text-body-md hover:text-orange-600 transition-colors">
                                 Documentación API
                             </Link>
                         </li>
                         <li>
-                            <Link to="/help" className="text-slate-500 text-body-md hover:text-orange-600 transition-colors">
+                            <Link to="/help" viewTransition className="text-slate-500 text-body-md hover:text-orange-600 transition-colors">
                                 Centro de Ayuda
                             </Link>
                         </li>
                         <li>
-                            <Link to="/support" className="text-slate-500 text-body-md hover:text-orange-600 transition-colors">
+                            <Link to="/support" viewTransition className="text-slate-500 text-body-md hover:text-orange-600 transition-colors">
                                 Soporte Técnico
                             </Link>
                         </li>
@@ -42,12 +42,12 @@ const Footer = () => {
                     <h4 className="font-['Inter'] text-xs uppercase tracking-widest font-semibold text-orange-600 mb-6">Legal</h4>
                     <ul className="space-y-3">
                         <li>
-                            <Link to="/privacy" className="text-slate-500 text-body-md hover:text-orange-600 transition-colors">
+                            <Link to="/privacy" viewTransition className="text-slate-500 text-body-md hover:text-orange-600 transition-colors">
                                 Política de Privacidad
                             </Link>
                         </li>
                         <li>
-                            <Link to="/terms" className="text-slate-500 text-body-md hover:text-orange-600 transition-colors">
+                            <Link to="/terms" viewTransition className="text-slate-500 text-body-md hover:text-orange-600 transition-colors">
                                 Términos de Servicio
                             </Link>
                         </li>

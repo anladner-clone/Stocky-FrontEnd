@@ -3,6 +3,7 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Contact from "./pages/Contact";
 import Dashboard from "./pages/Dashboard";
+import Terms from "./pages/Terms";
 import ProtectedRoute from "@components/ProtectedRoute";
 import { AuthProvider } from "./context/AuthContext";
 import ScrollToTop from "./components/ScrollToTop";
@@ -46,6 +47,15 @@ const router = createBrowserRouter([
             <>
                 <ScrollToTop />
                 <Contact />
+            </>
+        ),
+    },
+    {
+        path: "/terms",
+        element: (
+            <>
+                <ScrollToTop />
+                <Terms />
             </>
         ),
     },
